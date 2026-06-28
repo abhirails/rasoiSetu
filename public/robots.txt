@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /profile
+Disallow: /meal-planner
+Disallow: /saved-recipes
+Disallow: /shopping-list
+
+Sitemap: https://rasoiSetu.com/sitemap.xml
