@@ -116,7 +116,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-8 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <p>© {new Date().getFullYear()} RasoiSetu. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} a2cai. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Made with <span className="text-red-500">❤️</span> for Indian home cooks
           </p>

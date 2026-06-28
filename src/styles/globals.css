@@ -119,3 +119,139 @@
     display: none;
   }
 }
+
+/* A2C logo — ported from a2cai.in */
+.a2c-brand-logo {
+  --a2c-blue: #00b4ff;
+  --a2c-cyan: #20e3c2;
+  --a2c-purple: #8b5cf6;
+  --a2c-pink: #d946ef;
+  --a2c-text: #f8fafc;
+}
+
+.a2c-brand-logo__mark {
+  position: relative;
+  width: 78px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  flex: 0 0 auto;
+}
+
+.a2c-brand-logo__mark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: conic-gradient(
+    transparent 20deg,
+    var(--a2c-blue) 48deg,
+    var(--a2c-cyan) 94deg,
+    var(--a2c-purple) 160deg,
+    transparent 246deg,
+    transparent 360deg
+  );
+  mask: radial-gradient(farthest-side, transparent 66%, #000 69%, #000 72%, transparent 75%);
+  -webkit-mask: radial-gradient(farthest-side, transparent 66%, #000 69%, #000 72%, transparent 75%);
+  opacity: 0.92;
+  z-index: 0;
+  animation: a2cLogoOrbit 26s linear infinite;
+}
+
+.a2c-brand-logo__mark::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.09) 48%, transparent 72%);
+  z-index: -1;
+  filter: blur(1px);
+}
+
+.a2c-brand-logo__letters {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-weight: 950;
+  letter-spacing: -0.1em;
+  line-height: 1;
+  color: var(--a2c-text);
+  text-shadow: 0 10px 28px rgba(34, 211, 238, 0.18);
+}
+
+.a2c-brand-logo__a,
+.a2c-brand-logo__c {
+  font-size: 1.65rem;
+}
+
+.a2c-brand-logo__two {
+  font-size: 2.25rem;
+  padding: 0 0.02em;
+  background: linear-gradient(
+    90deg,
+    var(--a2c-blue),
+    var(--a2c-cyan),
+    var(--a2c-purple),
+    var(--a2c-pink),
+    var(--a2c-blue)
+  );
+  background-size: 260% 260%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: a2cLogoGradient 4.8s ease infinite;
+}
+
+.a2c-brand-logo__name {
+  font-size: 1.05rem;
+  font-weight: 950;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.a2c-brand-logo__tagline {
+  margin-top: 0.18rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.78);
+}
+
+@keyframes a2cLogoOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes a2cLogoGradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a2c-brand-logo__mark::before,
+  .a2c-brand-logo__two {
+    animation: none;
+  }
+}
+
+.a2c-brand-logo--loading .a2c-brand-logo__mark::before {
+  animation: a2cLogoOrbit 1.2s linear infinite;
+}

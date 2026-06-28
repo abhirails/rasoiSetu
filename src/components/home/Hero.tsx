@@ -64,7 +64,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-10 leading-relaxed"
           >
-            Connecting every kitchen with authentic Indian recipes —
+            Connecting every kitchen to authentic Indian cooking —
             from quick weekday dals to elaborate festive spreads.
           </motion.p>
 

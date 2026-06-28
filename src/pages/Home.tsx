@@ -8,6 +8,7 @@ import { StatsBar } from '@/components/home/StatsBar'
 import { RecipeCardSkeleton } from '@/components/ui/Skeleton'
 import { getFeaturedRecipes, getLatestRecipes, getPopularRecipes } from '@/services/recipes'
 import { buildWebsiteSchema, buildOrganizationSchema } from '@/utils/seo'
+import { A2CLoader } from '@/components/ui/A2CLoader'
 
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'https://rasoiSetu.com'
 
@@ -26,8 +27,8 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="RasoiSetu – Connecting Every Kitchen with Authentic Indian Recipes"
-        description="Connecting Every Kitchen with Authentic Indian Recipes. Discover 5,000+ vegetarian, non-veg, regional, festival and healthy Indian recipes with step-by-step instructions."
+        title="RasoiSetu – Connecting Every Kitchen to Authentic Indian Cooking"
+        description="Connecting Every Kitchen to Authentic Indian Cooking. Discover 5,000+ vegetarian, non-veg, regional, festival and healthy Indian recipes with step-by-step instructions."
         canonical={SITE_URL}
         schema={[buildWebsiteSchema(), buildOrganizationSchema()]}
       >
@@ -91,6 +92,15 @@ export default function HomePage() {
 
       {/* AI Teaser */}
       <AiTeaserBanner />
+
+      {/* Fixed A2C AI Branding Logo */}
+      <div className="fixed bottom-6 right-6 z-40 bg-gray-950/90 backdrop-blur-md border border-gray-800 p-3 shadow-2xl flex items-center gap-1.5 animate-fade-in hover:border-saffron-500/20 transition rounded-xl">
+        <A2CLoader label="" className="py-0 gap-0" />
+        <div className="a2c-brand-logo__content min-w-0 leading-tight pr-2">
+          <div className="a2c-brand-logo__name whitespace-nowrap text-left text-sm font-black text-white">A2C AI</div>
+          <div className="a2c-brand-logo__tagline whitespace-nowrap text-left text-[9px] font-bold text-cyan-300/80 tracking-widest uppercase">About to Change</div>
+        </div>
+      </div>
     </>
   )
 }
